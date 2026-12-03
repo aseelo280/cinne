@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étoile Cinna | سينابون فاخر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #9E2A2B;
+            --dark-red: #7A1C1D;
+            --cream-bg: #F6EFE6;
+            --card-bg: #FFFDF9;
+            --text-dark: #2C1A1D;
+            --text-muted: #6B5B5E;
+            --gold: #E09F3E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* الشريط العلوي */
+        .navbar {
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--cream-bg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-btn {
+            background-color: var(--cream-bg);
+            color: var(--primary-red);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            padding: 2px 8px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+        }
+
+        /* القسم الترحيبي */
+        .hero {
+            background: linear-gradient(rgba(158, 42, 43, 0.86), rgba(122, 28, 29, 0.92)), 
+                        url('IMG_1708.jpeg') center/cover no-repeat;
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cream-bg);
+            color: var(--primary-red);
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* عناوين الأقسام */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-red);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* قسم المنتجات */
+        .products-section {
+            padding: 70px 8%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 2px solid rgba(158, 42, 43, 0.15);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(158, 42, 43, 0.12);
+        }
+
+        .product-card img {
+            display: block;
+            max-width: 100%;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform 0.4s;
+        }
+
+        .product-card img:hover {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            color: var(--primary-red);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--dark-red);
+            transform: scale(1.04);
+        }
+
+        /* قسم آراء العملاء */
+        .reviews-section {
+            background-color: #EFE5D8;
+            padding: 70px 8%;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border-right: 5px solid var(--primary-red);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .review-card h4 {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        /* نموذج إضافة تقييم */
+        .add-review-box {
+            max-width: 550px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 2px solid rgba(158, 42, 43, 0.15);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .add-review-box h3 {
+            color: var(--primary-red);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #D5C7BC;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--cream-bg);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-red);
+        }
+
+        .star-rating-input {
+            display: flex;
+            gap: 8px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #CCC;
+        }
+
+        .star-rating-input span.active {
+            color: var(--gold);
+        }
+
+        .submit-review-btn {
+            width: 100%;
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-review-btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* القائمة الجانبية للسلة */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 2000;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 360px;
+            max-width: 90%;
+            height: 100%;
+            background-color: var(--card-bg);
+            z-index: 2001;
+            transition: left 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .cart-sidebar.open {
+            left: 0;
+        }
+
+        .cart-header {
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--cream-bg);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #EAE0D5;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            color: var(--primary-red);
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background-color: var(--cream-bg);
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            background-color: var(--cream-bg);
+            border-top: 1px solid #DFD3C3;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+
+        .whatsapp-order-btn {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .whatsapp-order-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* نافذة تكبير الصورة */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+        }
+
+        /* إشعار الإضافة للسلة */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* التذييل */
+        .footer {
+            background-color: var(--primary-red);
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(246, 239, 230, 0.2);
+            font-size: 0.85rem;
+            opacity: 0.75;
+        }
+
+        /* تحسين العرض على الجوال والآيباد */
+        @media (max-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 5%;
+            }
+            .nav-links {
+                gap: 12px;
+                font-size: 0.9rem;
+                justify-content: center;
+            }
+            .hero {
+                padding: 75px 16px;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .product-card img {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+        <div class="logo">Étoile Cinna</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">المنيو</a></li>
+                <li><a href="#reviews">آراء العملاء</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        🛒 السلة <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>مخبوزات القرفة الفاخرة.. تُخبز بحب</h1>
+            <p>جرعة السعادة اليومية داخل علبة الإسعافات الأولية من Étoile Cinna، مخبوزة طازجة بأغنى النكهات.</p>
+            <a href="#products" class="btn">استكشف المنيو</a>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">بوكسات Étoile Cinna</h2>
+        <div class="products-grid">
+            
+            <!-- منتج 1 -->
+            <div class="product-card">
+                <img src="IMG_1710.jpeg" alt="ميني بوكس كريمة الفستق" onclick="openLightbox(this.src)" onerror="this.style.border='2px dashed #9E2A2B';">
+                <div class="product-info">
+                    <div>
+                        <h3>ميني بوكس كريمة الفستق</h3>
+                        <p>قطعة سينابون كبيرة وهشة مغطاة بطبقة غنية من كريمة الفستق الفاخرة داخل علبة معدنية أنيقة.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">24 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('ميني بوكس كريمة الفستق', 24)">+ أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 2 -->
+            <div class="product-card">
+                <img src="IMG_1708.jpeg" alt="بوكس الثلاثي الكلاسيكي" onclick="openLightbox(this.src)" onerror="this.style.border='2px dashed #9E2A2B';">
+                <div class="product-info">
+                    <div>
+                        <h3>بوكس الثلاثي الكلاسيكي</h3>
+                        <p>ثلاث قطع من السينابون الطازج المغطى بصوص الجبن الكريمي الأبيض الغني.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">55 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('بوكس الثلاثي الكلاسيكي', 55)">+ أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 3 -->
+            <div class="product-card">
+                <img src="IMG_1709.jpeg" alt="بوكس الجمعات كراميل وبيكان" onclick="openLightbox(this.src)" onerror="this.style.border='2px dashed #9E2A2B';">
+                <div class="product-info">
+                    <div>
+                        <h3>بوكس الجمعات كراميل وبيكان</h3>
+                        <p>ست قطع سينابون مغرقة بصوص الكراميل الذهبي والمكسرات المقرمشة.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">85 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('بوكس الجمعات كراميل وبيكان', 85)">+ أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section id="reviews" class="reviews-section">
+        <h2 class="section-title">ماذا يقول عملاؤنا؟</h2>
+        <div class="reviews-grid" id="reviews-grid">
+            
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"أطعم سينابون جربته! العجينة قطنية وتذوب بالفم، وفكرة البوكس المعدني خيالية للإهداء."</p>
+                <h4>- سارة العتيبي</h4>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"بوكس الكراميل والبيكان موزون جداً ومو حالي بزيادة. صار إدمان قهوة العصر عندي!"</p>
+                <h4>- محمد الدوسري</h4>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"التغليف يفتح النفس والطلب وصلني دافئ وطازج كأنه توه طالع من الفرن. شكراً Étoile Cinna."</p>
+                <h4>- نورة القحطاني</h4>
+            </div>
+
+        </div>
+
+        <!-- نموذج إضافة رأي جديد -->
+        <div class="add-review-box">
+            <h3>شاركنا رأيك في Étoile Cinna</h3>
+            <form id="review-form" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="reviewer-name" placeholder="اكتب اسمك هنا..." required>
+                </div>
+                <div class="form-group">
+                    <label>التقييم</label>
+                    <div class="star-rating-input" id="star-input">
+                        <span data-value="1" class="active">★</span>
+                        <span data-value="2" class="active">★</span>
+                        <span data-value="3" class="active">★</span>
+                        <span data-value="4" class="active">★</span>
+                        <span data-value="5" class="active">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>تعليقك</label>
+                    <textarea id="reviewer-comment" rows="3" placeholder="اكتب تجربتك مع منتجاتنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-review-btn">نشر التقييم</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer id="contact" class="footer">
+        <div class="footer-logo">Étoile Cinna</div>
+        <p>للطلب والاستفسار: 0500000000 | انستغرام وتيك توك: @etoilecinna</p>
+        <div class="copyright">© 2026 Étoile Cinna. جميع الحقوق محفوظة.</div>
+    </footer>
+
+    <!-- القائمة الجانبية للسلة -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="text-align:center; color:var(--text-muted); margin-top:40px;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cart-total-price">0 ر.س</span>
+            </div>
+            <button class="whatsapp-order-btn" onclick="checkoutWhatsApp()">إتمام الطلب عبر واتساب 💬</button>
+        </div>
+    </aside>
+
+    <!-- نافذة معاينة الصورة -->
+    <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="معاينة المنتج">
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div class="toast" id="toast">تمت الإضافة إلى السلة ✓</div>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = sidebar.classList.contains('open');
+            
+            if (isOpen) {
+                sidebar.classList.remove('open');
+                overlay.style.display = 'none';
+            } else {
+                sidebar.classList.add('open');
+                overlay.style.display = 'block';
+            }
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${name}" للسلة`);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartCountEl = document.getElementById('cart-count');
+            const cartTotalEl = document.getElementById('cart-total-price');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountEl.textContent = totalCount;
+            cartTotalEl.textContent = `${totalPrice} ر.س`;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p style="text-align:center; color:var(--text-muted); margin-top:40px;">السلة فارغة حالياً</p>';
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <small>${item.price * item.qty} ر.س</small>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('الرجاء إضافة منتجات إلى السلة أولاً!');
+                return;
+            }
+            let message = 'مرحباً Étoile Cinna، أرغب بطلب التالي:\n\n';
+            let total = 0;
+            cart.forEach(item => {
+                message += `• ${item.name} (الكمية: ${item.qty}) - ${item.price * item.qty} ر.س\n`;
+                total += item.price * item.qty;
+            });
+            message += `\nالمجموع الكلي: ${total} ر.س`;
+
+            const phoneNumber = '966500000000';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.textContent = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        let selectedRating = 5;
+        const stars = document.querySelectorAll('#star-input span');
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-value'));
+                stars.forEach(s => {
+                    s.classList.toggle('active', parseInt(s.getAttribute('data-value')) <= selectedRating);
+                });
+            });
+        });
+
+        function submitReview(event) {
+            event.preventDefault();
+            const name = document.getElementById('reviewer-name').value.trim();
+            const comment = document.getElementById('reviewer-comment').value.trim();
+            const starsString = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+
+            const newCard = document.createElement('div');
+            newCard.className = 'review-card';
+            newCard.innerHTML = `
+                <div class="stars">${starsString}</div>
+                <p>"${comment}"</p>
+                <h4>- ${name}</h4>
+            `;
+
+            document.getElementById('reviews-grid').prepend(newCard);
+            document.getElementById('review-form').reset();
+            showToast('شكراً لمشاركتك تقييمك! ★');
+        }
+    </script>
+
+</body>
+</html> 
